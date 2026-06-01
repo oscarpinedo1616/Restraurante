@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Web Gastronómica | Plantilla Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES Y CONFIGURACIÓN BASE --- */
+        :root {
+            --primary: #111111;
+            --secondary: #161616;
+            --accent: #c5a880; /* Dorado neutro elegante, adaptable a cualquier marca */
+            --accent-hover: #a3875f;
+            --text-light: #ffffff;
+            --text-muted: #8e8e8e;
+            --card-bg: #1f1f1f;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+        }
+
+        /* --- COMPONENTES --- */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background-color: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid #333;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            font-weight: 400;
+        }
+
+        .section-title span {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-body);
+        }
+
+        /* --- HEADER / NAVIGATION --- */
+        header {
+            background-color: rgba(17, 17, 17, 0.90);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+            backdrop-filter: blur(10px);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 2.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-title);
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons .btn {
+            margin: 0 0.6rem;
+        }
+
+        /* --- PILARES / VALORES --- */
+        .valores {
+            background-color: var(--secondary);
+        }
+
+        .grid-valores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .valor-card {
+            padding: 3rem 2rem;
+            background-color: var(--card-bg);
+            border-radius: 2px;
+            border: 1px solid #252525;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .valor-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .valor-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+        }
+
+        .valor-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- SECCIÓN QR Y CARTA --- */
+        .carta-qr {
+            background-color: var(--primary);
+        }
+
+        .qr-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5rem;
+            background-color: var(--secondary);
+            padding: 4rem;
+            border-radius: 2px;
+            border: 1px solid #222;
+        }
+
+        .qr-text {
+            flex: 1;
+        }
+
+        .qr-text h3 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 400;
+        }
+
+        .qr-text p {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .qr-code-container {
+            background-color: #ffffff;
+            padding: 1.8rem;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .qr-mock {
+            width: 170px;
+            height: 170px;
+            background-image: url('https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://ejemplo-carta-digital.com');
+            background-size: cover;
+        }
+
+        .qr-code-container span {
+            color: #111111;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- RESERVAS --- */
+        .reservas {
+            background-color: var(--secondary);
+        }
+
+        .booking-form {
+            max-width: 750px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 3.5rem;
+            border-radius: 2px;
+            border: 1px solid #252525;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 0.6rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.9rem;
+            background-color: var(--primary);
+            border: 1px solid #333;
+            color: white;
+            font-family: var(--font-body);
+            border-radius: 2px;
+            outline: none;
+            transition: border-color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .booking-form .btn {
+            width: 100%;
+            margin-top: 1.5rem;
+            padding: 1rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary);
+            padding: 5rem 0 2.5rem;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--text-light);
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .footer-col p {
+            margin-bottom: 0.6rem;
+            font-weight: 300;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid #222;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            nav { display: none; } 
+            .hero-content h1 { font-size: 2.8rem; }
+            .qr-wrapper { flex-direction: column; text-align: center; padding: 2.5rem; gap: 3rem; }
+            .form-row { flex-direction: column; gap: 1.5rem; margin-bottom: 0; }
+            .form-group { margin-bottom: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV BAR (MARCA BLANCA) -->
+    <header>
+        <div class="container">
+            <a href="#" class="logo">TU LOGO<span>.</span></a>
+            <nav>
+                <a href="#filosofia">El Espacio</a>
+                <a href="#carta">Carta QR</a>
+                <a href="#reservas">Reservas</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Experiencia Gastronómica</h1>
+            <p>Una propuesta culinaria única diseñada para los paladares más exigentes, donde la vanguardia y el producto seleccionado se encuentran.</p>
+            <div class="hero-buttons">
+                <a href="#carta" class="btn">Explorar Carta</a>
+                <a href="#reservas" class="btn btn-outline">Reservar Mesa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PILARES DEL NEGOCIO -->
+    <section id="filosofia" class="valores">
+        <div class="container">
+            <h2 class="section-title"><span>Nuestros Pilares</span>Filosofía de Cocina</h2>
+            <div class="grid-valores">
+                <div class="valor-card">
+                    <h3>Producto Selecto</h3>
+                    <p>Trabajamos exclusivamente con materias primas de temporada y proveedores de confianza garantizada.</p>
+                </div>
+                <div class="valor-card">
+                    <h3>Técnica y Cuidado</h3>
+                    <p>Cada plato pasa por un riguroso proceso de elaboración enfocado en potenciar los sabores puros.</p>
+                </div>
+                <div class="valor-card">
+                    <h3>Servicio Exclusivo</h3>
+                    <p>Buscamos ofrecer una experiencia atenta, cercana y profesional en cada una de las visitas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CARTA QR -->
+    <section id="carta" class="carta-qr">
+        <div class="container">
+            <h2 class="section-title"><span>Menú Digital</span>Menú mediante Código QR</h2>
+            <div class="qr-wrapper">
+                <div class="qr-text">
+                    <h3>Su propuesta en el móvil del cliente</h3>
+                    <p>Este sistema interactivo permite a sus comensales escanear de manera directa y segura la carta desde su dispositivo, facilitando la lectura de platos y sugerencias del chef.</p>
+                    <a href="carta.html" target="_blank" class="btn">Ver Ejemplo de Carta</a>
+                </div>
+                <div class="qr-code-container">
+                    <div class="qr-mock"></div>
+                    <span>Escanear Demo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SISTEMA DE RESERVAS -->
+    <section id="reservas" class="reservas">
+        <div class="container">
+            <h2 class="section-title"><span>Gestión de Mesas</span>Reserva en Línea</h2>
+            <div class="booking-form">
+                <form action="#" method="POST" onsubmit="alert('¡Simulación de reserva enviada correctamente!'); return false;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nombre del Cliente</label>
+                            <input type="text" id="name" required placeholder="Ej. Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Número Telefónico</label>
+                            <input type="tel" id="phone" required placeholder="Ej. +34 600 000 000">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Fecha de Asistencia</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Franja Horaria</label>
+                            <select id="time" required>
+                                <option value="">Seleccione... </option>
+                                <option value="13:30">Almuerzo - 13:30 h</option>
+                                <option value="14:30">Almuerzo - 14:30 h</option>
+                                <option value="21:00">Cena - 21:00 h</option>
+                                <option value="22:00">Cena - 22:00 h</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Número de Personas</label>
+                            <select id="guests" required>
+                                <option value="2">2 Comensales</option>
+                                <option value="3">3 Comensales</option>
+                                <option value="4">4 Comensales</option>
+                                <option value="5">5+ Comensales</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Solicitar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Nombre del Comercio</h4>
+                    <p>Eslogan o breve descripción del modelo de negocio hostelero.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Horarios de Apertura</h4>
+                    <p>Lunes a Sábado</p>
+                    <p>13:00 - 16:30 | 20:00 - 00:00</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto Local</h4>
+                    <p>contacto@ejemplodominio.com</p>
+                    <p>Calle Dirección Ficticia Nº 12</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Restaurante Demo. Todos los derechos reservados. Desarrollado como propuesta web comercial.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

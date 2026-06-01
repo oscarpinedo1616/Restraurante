@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Digital | Demo Comercial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #111111;
+            --secondary: #161616;
+            --accent: #c5a880;
+            --text-light: #ffffff;
+            --text-muted: #8e8e8e;
+            --card-bg: #1f1f1f;
+            --font-title: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            padding-bottom: 3rem;
+        }
+
+        /* --- HEADER DE LA CARTA --- */
+        .menu-header {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            background: linear-gradient(rgba(17,17,17,0.8), #111111), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1974&auto=format&fit=crop') center center/cover;
+            border-bottom: 1px solid #222;
+        }
+
+        .menu-header h1 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-header p {
+            color: var(--accent);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- CATEGORÍAS (TABS SELECTOR) --- */
+        .categories-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(17, 17, 17, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid #222;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none; /* Ocultar en Firefox */
+        }
+
+        .categories-container::-webkit-scrollbar {
+            display: none; /* Ocultar en Chrome/Safari */
+        }
+
+        .categories-tabs {
+            display: flex;
+            justify-content: start;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0.5rem 1rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        /* --- CONTENEDOR DE PLATOS --- */
+        .menu-container {
+            max-width: 800px;
+            margin: 2rem auto 0;
+            padding: 0 1rem;
+        }
+
+        .menu-section {
+            display: none; /* Escondidos por defecto, controlados por JS */
+        }
+
+        .menu-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+            border-bottom: 1px solid #222;
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- FILA DE PRODUCTO --- */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.8rem;
+            background-color: var(--secondary);
+            padding: 1rem;
+            border-radius: 4px;
+            border: 1px solid #222;
+        }
+
+        .item-details {
+            flex: 1;
+            padding-right: 1.5rem;
+        }
+
+        .item-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.4rem;
+        }
+
+        .item-title {
+            font-family: var(--font-title);
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .item-price {
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .item-description {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 300;
+            line-height: 1.4;
+        }
+
+        /* Iconos de Alérgenos de muestra */
+        .allergens {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .allergen-tag {
+            font-size: 0.65rem;
+            background-color: #2a2a2a;
+            color: var(--text-muted);
+            padding: 0.1rem 0.4rem;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- NOTA PIE DE PÁGINA --- */
+        .menu-footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 0 1rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="menu-header">
+        <h1>Nuestra Carta</h1>
+        <p>Gastronomía & Sentido</p>
+    </header>
+
+    <div class="categories-container">
+        <div class="categories-tabs">
+            <button class="tab-btn active" onclick="switchCategory('entrantes')">Entrantes</button>
+            <button class="tab-btn" onclick="switchCategory('principales')">Principales</button>
+            <button class="tab-btn" onclick="switchCategory('postres')">Postres</button>
+            <button class="tab-btn" onclick="switchCategory('bebidas')">Bodega</button>
+        </div>
+    </div>
+
+    <main class="menu-container">
+
+        <div id="entrantes" class="menu-section active">
+            <h2 class="section-title">Para Comenzar</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Croquetas Artesanas (6 uds)</span>
+                        <span class="item-price">12,50€</span>
+                    </div>
+                    <p class="item-description">De jamón ibérico de bellota con bechamel cremosa tradicional y un rebozado crujiente Panko.</p>
+                    <div class="allergens">
+                        <span class="allergen-tag">Gluten</span>
+                        <span class="allergen-tag">Lácteos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Carpaccio de Ternera Premium</span>
+                        <span class="item-price">16,00€</span>
+                    </div>
+                    <p class="item-description">Finísimas láminas de solomillo madurado, lascas de queso parmesano reggiano, aceite de trufa blanca y rúcula fresca.</p>
+                    <div class="allergens">
+                        <span class="allergen-tag">Lácteos</span>
+                        <span class="allergen-tag">Frutos de cáscara</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="principales" class="menu-section">
+            <h2 class="section-title">Platos Fuertes</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Burger de Autor Muestra</span>
+                        <span class="item-price">15,50€</span>
+                    </div>
+                    <p class="item-description">180g de carne de buey madurada a la brasa, queso cheddar ahumado, bacon crujiente glaseado en bourbon y nuestra salsa secreta en pan brioche artesano.</p>
+                    <div class="allergens">
+                        <span class="allergen-tag">Gluten</span>
+                        <span class="allergen-tag">Lácteos</span>
+                        <span class="allergen-tag">Huevo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Costillar a la Llama</span>
+                        <span class="item-price">21,00€</span>
+                    </div>
+                    <p class="item-description">Costillar de cerdo ibérico cocinado a baja temperatura durante 12 horas y terminado a la brasa con melaza de barbacoa casera.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="postres" class="menu-section">
+            <h2 class="section-title">El Final Dulce</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Tarta de Queso Fluida</span>
+                        <span class="item-price">7,00€</span>
+                    </div>
+                    <p class="item-description">Nuestra tarta horneada al momento con corazón cremoso de queso azul suave y base de galleta artesanal.</p>
+                    <div class="allergens">
+                        <span class="allergen-tag">Lácteos</span>
+                        <span class="allergen-tag">Gluten</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="bebidas" class="menu-section">
+            <h2 class="section-title">Vinos y Bebidas</h2>
+            
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Vino Tinto Crianza (Copa)</span>
+                        <span class="item-price">4,00€</span>
+                    </div>
+                    <p class="item-description">D.O. Rioja, excelente maridaje para carnes rojas y platos intensos.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <div class="item-details">
+                    <div class="item-title-row">
+                        <span class="item-title">Cerveza Artesana de la Casa</span>
+                        <span class="item-price">3,80€</span>
+                    </div>
+                    <p class="item-description">Estilo IPA, matices cítricos y un amargor perfectamente balanceado.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="menu-footer">
+        <p>De acuerdo con el Real Decreto 126/2015, disponemos de información detallada sobre alérgenos. Por favor, consulte a nuestro personal si padece alguna intolerancia.</p>
+        <p style="margin-top: 1rem; color: var(--accent);">Todos los precios incluyen IVA.</p>
+    </footer>
+
+    <script>
+        function switchCategory(categoryName) {
+            // Desactivar todas las secciones
+            const sections = document.querySelectorAll('.menu-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Desactivar todos los botones de pestaña
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Activar la sección y la pestaña correspondiente
+            document.getElementById(categoryName).classList.add('active');
+            event.currentTarget.classList.add('active');
+
+            // Pequeño truco para que haga scroll suave hacia arriba de la carta en móviles
+            window.scrollTo({
+                top: document.querySelector('.categories-container').offsetTop - 10,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
