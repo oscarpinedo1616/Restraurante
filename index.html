@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Demo Web Gastronómica | Plantilla Premium</title>
+    <title>Restaurante de Autor | Gastro Experiencia Premium</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
-        /* --- VARIABLES Y CONFIGURACIÓN BASE --- */
         :root {
-            --primary: #111111;
-            --secondary: #161616;
-            --accent: #c5a880; /* Dorado neutro elegante, adaptable a cualquier marca */
-            --accent-hover: #a3875f;
+            --primary: #0a0a0a;
+            --secondary: #121212;
+            --accent: #bc9c6c; /* Dorado corporativo hotelero */
+            --accent-light: #dfcdb4;
             --text-light: #ffffff;
-            --text-muted: #8e8e8e;
-            --card-bg: #1f1f1f;
+            --text-muted: #888888;
+            --card-bg: #1a1a1a;
+            --border-color: #262626;
             --font-title: 'Playfair Display', serif;
             --font-body: 'Plus Jakarta Sans', sans-serif;
         }
@@ -34,9 +34,9 @@
             color: var(--text-light);
             font-family: var(--font-body);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- COMPONENTES --- */
         .container {
             width: 90%;
             max-width: 1200px;
@@ -45,17 +45,17 @@
 
         .btn {
             display: inline-block;
-            padding: 0.9rem 2.2rem;
+            padding: 1rem 2.4rem;
             background-color: var(--accent);
             color: var(--primary);
             text-decoration: none;
             font-weight: 700;
-            border-radius: 2px;
-            transition: all 0.3s ease;
+            border-radius: 0px; /* Bordes rectos = más lujoso */
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             text-transform: uppercase;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             letter-spacing: 2px;
-            border: 2px solid transparent;
+            border: 1px solid transparent;
             cursor: pointer;
         }
 
@@ -63,12 +63,13 @@
             background-color: transparent;
             color: var(--accent);
             border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .btn-outline {
             background-color: transparent;
             color: var(--text-light);
-            border: 2px solid #333;
+            border: 1px solid var(--border-color);
         }
 
         .btn-outline:hover {
@@ -77,362 +78,464 @@
         }
 
         section {
-            padding: 6rem 0;
+            padding: 7rem 0;
         }
 
         .section-title {
             font-family: var(--font-title);
-            font-size: 2.8rem;
+            font-size: 3rem;
             text-align: center;
-            margin-bottom: 3.5rem;
+            margin-bottom: 4.5rem;
             font-weight: 400;
+            letter-spacing: -0.5px;
         }
 
         .section-title span {
             display: block;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 4px;
             color: var(--accent);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
             font-family: var(--font-body);
+            font-weight: 600;
         }
 
-        /* --- HEADER / NAVIGATION --- */
+        /* --- HEADER --- */
         header {
-            background-color: rgba(17, 17, 17, 0.90);
+            background-color: rgba(10, 10, 10, 0.85);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid #222;
-            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
         }
 
         header .container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.2rem 0;
+            padding: 1.5rem 0;
         }
 
         .logo {
             font-family: var(--font-title);
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             font-weight: 600;
             color: var(--text-light);
             text-decoration: none;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .logo span {
-            color: var(--accent);
-        }
+        .logo span { color: var(--accent); }
 
         nav a {
             color: var(--text-light);
             text-decoration: none;
-            margin-left: 2.2rem;
-            font-size: 0.85rem;
+            margin-left: 2.5rem;
+            font-size: 0.8rem;
             font-weight: 600;
             transition: color 0.3s;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
         }
 
-        nav a:hover {
-            color: var(--accent);
-        }
+        nav a:hover { color: var(--accent); }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO --- */
         .hero {
             height: 100vh;
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2069&auto=format&fit=crop') no-repeat center center/cover;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(10,10,10,0.85)), url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1974&auto=format&fit=crop') no-repeat center center/cover;
             display: flex;
             align-items: center;
             text-align: center;
-            padding-top: 80px;
         }
-
         .hero-content h1 {
             font-family: var(--font-title);
-            font-size: 4.5rem;
+            font-size: 5.5rem;
             margin-bottom: 1.5rem;
             font-weight: 400;
-            line-height: 1.1;
+            line-height: 1.05;
+            letter-spacing: -1px;
         }
 
         .hero-content p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin: 0 auto 3rem;
-            font-weight: 300;
+            font-size: 1.35rem;
+            color: #ffffff;
+            max-width: 750px;
+            margin: 0 auto 3.5rem;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
         }
+        .hero-buttons .btn { margin: 0 0.75rem; }
 
-        .hero-buttons .btn {
-            margin: 0 0.6rem;
-        }
-
-        /* --- PILARES / VALORES --- */
-        .valores {
-            background-color: var(--secondary);
-        }
-
+        /* --- FILOSOFÍA / VALORES --- */
+        .valores { background-color: var(--secondary); }
         .grid-valores {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            gap: 3rem;
         }
-
         .valor-card {
-            padding: 3rem 2rem;
+            padding: 4rem 2.5rem;
             background-color: var(--card-bg);
-            border-radius: 2px;
-            border: 1px solid #252525;
-            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
             text-align: center;
         }
-
         .valor-card:hover {
             border-color: var(--accent);
             transform: translateY(-5px);
         }
-
+        .valor-number {
+            font-family: var(--font-title);
+            color: var(--accent);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            font-style: italic;
+        }
         .valor-card h3 {
             font-family: var(--font-title);
             font-size: 1.6rem;
             margin-bottom: 1.2rem;
             font-weight: 400;
         }
-
         .valor-card p {
             color: var(--text-muted);
             font-size: 0.95rem;
             font-weight: 300;
         }
 
-        /* --- SECCIÓN QR Y CARTA --- */
-        .carta-qr {
-            background-color: var(--primary);
+        /* --- NUESTROS DESTACADOS (NUEVO) --- */
+        .destacados { background-color: var(--primary); }
+        .grid-destacados {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        .plato-card {
+            background-color: var(--secondary);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .plato-card:hover {
+            border-color: #444;
+        }
+        .plato-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        .plato-card:hover .plato-img {
+            transform: scale(1.05);
+        }
+        .plato-info { padding: 2rem; }
+        .plato-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+        }
+        .plato-meta h3 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+        .plato-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .plato-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
         }
 
+        /* --- SECCIÓN CARTA QR --- */
+        .carta-qr { background-color: var(--secondary); }
         .qr-wrapper {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 5rem;
-            background-color: var(--secondary);
-            padding: 4rem;
-            border-radius: 2px;
-            border: 1px solid #222;
+            gap: 6rem;
+            background-color: var(--primary);
+            padding: 5rem;
+            border: 1px solid var(--border-color);
         }
-
-        .qr-text {
-            flex: 1;
-        }
-
+        .qr-text { flex: 1; }
         .qr-text h3 {
             font-family: var(--font-title);
-            font-size: 2.2rem;
-            margin-bottom: 1.2rem;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
             font-weight: 400;
         }
-
         .qr-text p {
             color: var(--text-muted);
-            margin-bottom: 2.5rem;
+            margin-bottom: 3rem;
             font-weight: 300;
+            font-size: 1.1rem;
         }
-
         .qr-code-container {
             background-color: #ffffff;
-            padding: 1.8rem;
-            border-radius: 4px;
+            padding: 2.2rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
         }
-
         .qr-mock {
-            width: 170px;
-            height: 170px;
-            background-image: url('https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=https://ejemplo-carta-digital.com');
+            width: 180px;
+            height: 180px;
+            background-image: url('https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://oscarpinedo1616.github.io/demo-restaurantes/carta.html');
             background-size: cover;
         }
-
         .qr-code-container span {
             color: #111111;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            margin-top: 1rem;
+            margin-top: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* --- OPINIONES (NUEVO) --- */
+        .opiniones { background-color: var(--primary); text-align: center; }
+        .grid-opiniones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+        .review-card {
+            background-color: var(--secondary);
+            padding: 3rem 2rem;
+            border: 1px solid var(--border-color);
+        }
+        .stars { color: var(--accent); margin-bottom: 1rem; font-size: 0.9rem; }
+        .review-card p {
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #dcdcdc;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+        .review-author {
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* --- GALERÍA ESTILO INSTAGRAM (NUEVO) --- */
+        .galeria { padding: 0; background-color: var(--primary); }
+        .grid-galeria {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+        .galeria-item {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(30%);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .galeria-item:hover {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+            z-index: 2;
         }
 
         /* --- RESERVAS --- */
-        .reservas {
-            background-color: var(--secondary);
-        }
-
+        .reservas { background-color: var(--secondary); }
         .booking-form {
-            max-width: 750px;
+            max-width: 800px;
             margin: 0 auto;
-            background-color: var(--card-bg);
-            padding: 3.5rem;
-            border-radius: 2px;
-            border: 1px solid #252525;
+            background-color: var(--primary);
+            padding: 4.5rem;
+            border: 1px solid var(--border-color);
         }
-
         .form-row {
             display: flex;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
+            gap: 2rem;
+            margin-bottom: 2rem;
         }
-
         .form-group {
             flex: 1;
             display: flex;
             flex-direction: column;
         }
-
         .form-group label {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            margin-bottom: 0.6rem;
-            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            color: var(--accent);
             letter-spacing: 2px;
             font-weight: 600;
         }
-
         .form-group input, .form-group select {
-            padding: 0.9rem;
-            background-color: var(--primary);
-            border: 1px solid #333;
+            padding: 1rem;
+            background-color: var(--secondary);
+            border: 1px solid var(--border-color);
             color: white;
             font-family: var(--font-body);
-            border-radius: 2px;
             outline: none;
             transition: border-color 0.3s;
             font-size: 0.9rem;
         }
-
         .form-group input:focus, .form-group select:focus {
             border-color: var(--accent);
         }
-
         .booking-form .btn {
             width: 100%;
             margin-top: 1.5rem;
-            padding: 1rem;
+            padding: 1.2rem;
         }
 
         /* --- FOOTER --- */
         footer {
             background-color: var(--primary);
-            padding: 5rem 0 2.5rem;
-            border-top: 1px solid #222;
+            padding: 6rem 0 3rem;
+            border-top: 1px solid var(--border-color);
             color: var(--text-muted);
             font-size: 0.9rem;
         }
-
         .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 4rem;
-            margin-bottom: 4rem;
+            margin-bottom: 5rem;
         }
-
         .footer-col h4 {
             color: var(--text-light);
             font-family: var(--font-title);
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            margin-bottom: 1.8rem;
             font-weight: 400;
         }
-
-        .footer-col p {
-            margin-bottom: 0.6rem;
-            font-weight: 300;
-        }
-
+        .footer-col p { margin-bottom: 0.8rem; font-weight: 300; }
         .footer-bottom {
             text-align: center;
-            padding-top: 2.5rem;
-            border-top: 1px solid #222;
-            font-size: 0.8rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
             letter-spacing: 1px;
         }
 
-        /* --- RESPONSIVE --- */
+        @media (max-width: 968px) {
+            .qr-wrapper { flex-direction: column; text-align: center; padding: 3rem; gap: 4rem; }
+            .grid-galeria { grid-template-columns: repeat(2, 1fr); }
+        }
         @media (max-width: 768px) {
             nav { display: none; } 
-            .hero-content h1 { font-size: 2.8rem; }
-            .qr-wrapper { flex-direction: column; text-align: center; padding: 2.5rem; gap: 3rem; }
-            .form-row { flex-direction: column; gap: 1.5rem; margin-bottom: 0; }
-            .form-group { margin-bottom: 1.5rem; }
+            .hero-content h1 { font-size: 3.2rem; }
+            .form-row { flex-direction: column; gap: 2rem; margin-bottom: 0; }
+            .form-group { margin-bottom: 2rem; }
+            .booking-form { padding: 2.5rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- NAV BAR (MARCA BLANCA) -->
     <header>
         <div class="container">
-            <a href="#" class="logo">TU LOGO<span>.</span></a>
+            <a href="#" class="logo">HAUTE CUISINE<span>.</span></a>
             <nav>
-                <a href="#filosofia">El Espacio</a>
+                <a href="#filosofia">Concepto</a>
+                <a href="#destacados">Especialidades</a>
                 <a href="#carta">Carta QR</a>
                 <a href="#reservas">Reservas</a>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
     <section class="hero">
         <div class="container hero-content">
-            <h1>Experiencia Gastronómica</h1>
-            <p>Una propuesta culinaria única diseñada para los paladares más exigentes, donde la vanguardia y el producto seleccionado se encuentran.</p>
+            <h1>El Arte de la Mesa</h1>
+            <p>Descubra una propuesta de vanguardia donde el respeto al producto de temporada dicta cada una de nuestras creaciones exclusivas.</p>
             <div class="hero-buttons">
-                <a href="#carta" class="btn">Explorar Carta</a>
-                <a href="#reservas" class="btn btn-outline">Reservar Mesa</a>
+                <a href="carta.html" target="_blank" class="btn">Explorar Menú</a>
+                <a href="#reservas" class="btn btn-outline">Reservar Plaza</a>
             </div>
         </div>
     </section>
 
-    <!-- PILARES DEL NEGOCIO -->
     <section id="filosofia" class="valores">
         <div class="container">
-            <h2 class="section-title"><span>Nuestros Pilares</span>Filosofía de Cocina</h2>
+            <h2 class="section-title"><span>Identidad Única</span>Nuestra Filosofía</h2>
             <div class="grid-valores">
                 <div class="valor-card">
-                    <h3>Producto Selecto</h3>
-                    <p>Trabajamos exclusivamente con materias primas de temporada y proveedores de confianza garantizada.</p>
+                    <span class="valor-number">I</span>
+                    <h3>Origen Honesto</h3>
+                    <p>Sostenibilidad real colaborando de forma directa con agricultores, ganaderos y pescadores locales de primera línea.</p>
                 </div>
                 <div class="valor-card">
-                    <h3>Técnica y Cuidado</h3>
-                    <p>Cada plato pasa por un riguroso proceso de elaboración enfocado en potenciar los sabores puros.</p>
+                    <span class="valor-number">II</span>
+                    <h3>Alta Vanguardia</h3>
+                    <p>Aplicamos técnicas contemporáneas respetando la herencia del sabor clásico para sorprender en boca.</p>
                 </div>
                 <div class="valor-card">
-                    <h3>Servicio Exclusivo</h3>
-                    <p>Buscamos ofrecer una experiencia atenta, cercana y profesional en cada una de las visitas.</p>
+                    <span class="valor-number">III</span>
+                    <h3>Bodega Curada</h3>
+                    <p>Una meticulosa selección de referencias nacionales e internacionales elegidas para armonizar con el menú.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN CARTA QR -->
+    <section id="destacados" class="destacados">
+        <div class="container">
+            <h2 class="section-title"><span>Sugerencias de Temporada</span>Platos de Referencia</h2>
+            <div class="grid-destacados">
+                <div class="plato-card">
+                    <div class="plato-img" style="background-image: url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="plato-info">
+                        <div class="plato-meta">
+                            <h3>Tataki de Atún Rojo</h3>
+                            <span class="plato-price">24.50€</span>
+                        </div>
+                        <p>Costra de sésamo tostado, emulsión de aguacate ahumado y reducción ligera de soja cítrica ponzu.</p>
+                    </div>
+                </div>
+                <div class="plato-card">
+                    <div class="plato-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="plato-info">
+                        <div class="plato-meta">
+                            <h3>Corte Madurado Dry-Aged</h3>
+                            <span class="plato-price">32.00€</span>
+                        </div>
+                        <p>Lomo alto con 45 días de maduración a la piedra con flor de sal de la bahía y pimientos de cristal confitados.</p>
+                    </div>
+                </div>
+                <div class="plato-card">
+                    <div class="plato-img" style="background-image: url('https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=600&auto=format&fit=crop');"></div>
+                    <div class="plato-info">
+                        <div class="plato-meta">
+                            <h3>Milhojas de Brioche Dulce</h3>
+                            <span class="plato-price">9.50€</span>
+                        </div>
+                        <p>Crema suntuosa de vainilla de Madagascar caramelizada al momento y helado artesanal de avellana.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="carta" class="carta-qr">
         <div class="container">
-            <h2 class="section-title"><span>Menú Digital</span>Menú mediante Código QR</h2>
+            <h2 class="section-title"><span>Menú en Vivo</span>Digitalización Sin Barreras</h2>
             <div class="qr-wrapper">
                 <div class="qr-text">
-                    <h3>Su propuesta en el móvil del cliente</h3>
-                    <p>Este sistema interactivo permite a sus comensales escanear de manera directa y segura la carta desde su dispositivo, facilitando la lectura de platos y sugerencias del chef.</p>
-                    <a href="carta.html" target="_blank" class="btn">Ver Ejemplo de Carta</a>
+                    <h3>Tecnología Avanzada para su Mesa</h3>
+                    <p>Mediante el escaneo del código QR, sus clientes acceden a un entorno digital fluido y optimizado para smartphones, protegiendo las normas higiénicas y permitiendo actualizar precios o platos al instante sin gastos de impresión.</p>
+                    <a href="carta.html" target="_blank" class="btn">Probar Experiencia Digital</a>
                 </div>
                 <div class="qr-code-container">
                     <div class="qr-mock"></div>
@@ -442,74 +545,104 @@
         </div>
     </section>
 
-    <!-- SISTEMA DE RESERVAS -->
+    <section class="opiniones">
+        <div class="container">
+            <h2 class="section-title"><span>Críticas</span>La Opinión de los Comensales</h2>
+            <div class="grid-opiniones">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Una de las mejores experiencias gastronómicas del año. El cuidado en la presentación de los platos y el maridaje sugerido fue perfecto."</p>
+                    <span class="review-author">Elena R. — Guía Local</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"El sistema de reserva web fue rapidísimo y la carta digital QR en el móvil funciona de maravilla, muy visual e intuitiva."</p>
+                    <span class="review-author">Marcos T. — Crítico Gastro</span>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Sabores limpios, materia prima excelente y un trato exquisito. Se nota la pasión en los detalles."</p>
+                    <span class="review-author">Alejandro G. — Comensal</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="galeria">
+        <div class="grid-galeria">
+            <div class="galeria-item" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=500&auto=format&fit=crop');"></div>
+            <div class="galeria-item" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=500&auto=format&fit=crop');"></div>
+            <div class="galeria-item" style="background-image: url('https://images.unsplash.com/photo-1484723091739-30a097e8f929?q=80&w=500&auto=format&fit=crop');"></div>
+            <div class="galeria-item" style="background-image: url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=500&auto=format&fit=crop');"></div>
+        </div>
+    </section>
+
     <section id="reservas" class="reservas">
         <div class="container">
-            <h2 class="section-title"><span>Gestión de Mesas</span>Reserva en Línea</h2>
+            <h2 class="section-title"><span>Plazas Limitadas</span>Planifique su Visita</h2>
             <div class="booking-form">
-                <form action="#" method="POST" onsubmit="alert('¡Simulación de reserva enviada correctamente!'); return false;">
+                <form action="#" method="POST" onsubmit="alert('¡Simulación de reserva gestionada con éxito!'); return false;">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="name">Nombre del Cliente</label>
-                            <input type="text" id="name" required placeholder="Ej. Juan Pérez">
+                            <label for="name">Nombre y Apellidos</label>
+                            <input type="text" id="name" required placeholder="Ej. Constanza Vega">
                         </div>
                         <div class="form-group">
-                            <label for="phone">Número Telefónico</label>
-                            <input type="tel" id="phone" required placeholder="Ej. +34 600 000 000">
+                            <label for="phone">Teléfono Móvil</label>
+                            <input type="tel" id="phone" required placeholder="Ej. +34 611 222 333">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="date">Fecha de Asistencia</label>
+                            <label for="date">Fecha</label>
                             <input type="date" id="date" required>
                         </div>
                         <div class="form-group">
-                            <label for="time">Franja Horaria</label>
+                            <label for="time">Servicio</label>
                             <select id="time" required>
-                                <option value="">Seleccione... </option>
-                                <option value="13:30">Almuerzo - 13:30 h</option>
-                                <option value="14:30">Almuerzo - 14:30 h</option>
-                                <option value="21:00">Cena - 21:00 h</option>
-                                <option value="22:00">Cena - 22:00 h</option>
+                                <option value="">Seleccione pase...</option>
+                                <option value="13:45">Almuerzo — 13:45 h</option>
+                                <option value="14:15">Almuerzo — 14:15 h</option>
+                                <option value="21:00">Cena — 21:00 h</option>
+                                <option value="21:45">Cena — 21:45 h</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="guests">Número de Personas</label>
+                            <label for="guests">Asientos</label>
                             <select id="guests" required>
-                                <option value="2">2 Comensales</option>
-                                <option value="3">3 Comensales</option>
-                                <option value="4">4 Comensales</option>
-                                <option value="5">5+ Comensales</option>
+                                <option value="2">2 Personas</option>
+                                <option value="3">3 Personas</option>
+                                <option value="4">4 Personas</option>
+                                <option value="6">6 Personas de mesa grande</option>
                             </select>
                         </div>
                     </div>
-                    <button type="submit" class="btn">Solicitar Reserva</button>
+                    <button type="submit" class="btn">Solicitar Mesa Oficial</button>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <h4>Nombre del Comercio</h4>
-                    <p>Eslogan o breve descripción del modelo de negocio hostelero.</p>
+                    <h4>HAUTE CUISINE RESTAURANTE</h4>
+                    <p>Inversión en experiencias memorables y alta fidelidad en restauración.</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Horarios de Apertura</h4>
-                    <p>Lunes a Sábado</p>
-                    <p>13:00 - 16:30 | 20:00 - 00:00</p>
+                    <h4>Ubicación Comercial</h4>
+                    <p>Zona Gastronómica Central</p>
+                    <p>Avenida de las Estrellas, 42</p>
                 </div>
                 <div class="footer-col">
-                    <h4>Contacto Local</h4>
-                    <p>contacto@ejemplodominio.com</p>
-                    <p>Calle Dirección Ficticia Nº 12</p>
+                    <h4>Contacto de Oficina</h4>
+                    <p>reservas@gastrocomercio.com</p>
+                    <p>Tlf: +34 910 00 00 00</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Restaurante Demo. Todos los derechos reservados. Desarrollado como propuesta web comercial.</p>
+                <p>&copy; 2026 Gastro Digital. Todos los derechos reservados. Plantilla Ejecutiva de Demostración Comercial.</p>
             </div>
         </div>
     </footer>
